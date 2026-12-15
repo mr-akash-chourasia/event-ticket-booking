@@ -1,9 +1,0 @@
-.env
-**/.env
-**/target/
-**/node_modules/
-**/dist/
-**/.tools/
-**/.vite/
-.idea/
-.vscode/
