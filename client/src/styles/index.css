@@ -56,7 +56,27 @@ a { color: inherit; text-decoration: none; }
 .admin-login-card { width: min(100%, 430px); }
 .admin-login-card .muted { margin: -.5rem 0 1.5rem; font-size: .9rem; }
 .admin-login-form { display: grid; gap: 1rem; }
+.dashboard-heading { display: flex; align-items: start; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.dashboard-heading .page-title { font-size: clamp(1.8rem, 4vw, 2.5rem); }
+.dashboard-heading .muted { margin: 0; }
+.dashboard-range { display: grid; gap: .4rem; min-width: 160px; font-size: .8rem; color: #aaa59b; }
+.dashboard-range .ui-input { color: #f7f3e9; }
+.dashboard-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.dashboard-stat-value { display: block; margin-top: .7rem; font-size: clamp(1.3rem, 2vw, 2rem); color: #f1d078; overflow-wrap: anywhere; }
+.dashboard-panels { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
+.dashboard-chart-scroll, .dashboard-table-scroll { overflow-x: auto; }
+.dashboard-chart { display: flex; align-items: end; gap: 3px; min-width: 420px; height: 215px; padding: 0 0 1.4rem; border-bottom: 1px solid #3b3425; }
+.dashboard-bar-group { display: grid; align-items: end; justify-items: center; flex: 1; height: 100%; min-width: 9px; position: relative; }
+.dashboard-bar { width: 75%; max-width: 22px; min-height: 2px; background: linear-gradient(#f3d470, #b78527); border-radius: 3px 3px 0 0; }
+.dashboard-bar-group span { position: absolute; top: 100%; margin-top: .4rem; font-size: .65rem; color: #aaa59b; white-space: nowrap; }
+.dashboard-bar-group:not(:nth-child(5n + 1)) span { display: none; }
+.dashboard-table { width: 100%; min-width: 420px; border-collapse: collapse; font-size: .85rem; }
+.dashboard-table th, .dashboard-table td { padding: .7rem .45rem; text-align: left; border-bottom: 1px solid #34312c; }
+.dashboard-table th { color: #aaa59b; font-weight: 600; }
+@media (max-width: 1000px) { .dashboard-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dashboard-panels { grid-template-columns: 1fr; } }
 @media (max-width: 720px) {
+  .dashboard-heading { flex-direction: column; }
+  .dashboard-range { width: 100%; }
   .public-header { flex-wrap: wrap; }
   .public-nav { width: 100%; justify-content: space-between; }
   .admin-shell { display: block; }

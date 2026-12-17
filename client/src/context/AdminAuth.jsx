@@ -3,7 +3,7 @@ import { createContext, useContext, useEffect, useState } from 'react';
 const AdminAuthContext = createContext(null);
 const apiBase = import.meta.env.VITE_API_BASE_URL;
 
-async function adminRequest(path, options = {}) {
+export async function adminRequest(path, options = {}) {
   const response = await fetch(`${apiBase}/admin${path}`, {
     credentials: 'include',
     headers: { 'Content-Type': 'application/json', ...options.headers },

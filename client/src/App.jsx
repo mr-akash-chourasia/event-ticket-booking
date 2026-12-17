@@ -4,6 +4,7 @@ import LoadingState from './components/LoadingState.jsx';
 import Button from './components/Button.jsx';
 import { AdminAuthProvider, useAdminAuth } from './context/AdminAuth.jsx';
 import AdminLogin from './pages/admin/AdminLogin.jsx';
+import Dashboard from './pages/admin/Dashboard.jsx';
 
 function AdminArea() {
   const { admin, loading, logout } = useAdminAuth();
@@ -12,8 +13,7 @@ function AdminArea() {
 
   return (
     <AdminLayout currentPage={window.location.pathname}>
-      <h1 className="page-title">Admin</h1>
-      <p className="muted">Signed in as {admin.name}</p>
+      {window.location.pathname === '/admin' ? <Dashboard /> : <h1 className="page-title">Admin</h1>}
       <Button variant="secondary" onClick={async () => { await logout(); window.location.assign('/admin/login'); }}>Logout</Button>
     </AdminLayout>
   );

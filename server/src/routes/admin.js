@@ -5,6 +5,7 @@ import { rateLimit } from 'express-rate-limit';
 import Admin from '../models/Admin.js';
 import { connectDb } from '../config/db.js';
 import { requireAdmin } from '../middleware/requireAdmin.js';
+import { getDashboard } from '../services/dashboard.js';
 
 const router = Router();
 const cookieName = 'holamigoss_admin';
@@ -38,6 +39,18 @@ router.post('/login', loginLimit, async (request, response, next) => {
 router.get('/me', requireAdmin, (request, response) => {
   const { id, name, email } = request.admin;
   response.json({ data: { id, name, email } });
+});
+
+router.get('/dashboard', requireAdmin, async (request, response, next) => {
+  const days = Number(request.query.days ?? 30);
+  if (![7, 30, 90].includes(days)) {
+    return response.status(400).json({ error: { code: 'INVALID_RANGE', message: 'Choose 7, 30, or 90 days' } });
+  }
+  try {
+    response.json({ data: await getDashboard(days) });
+  } catch (error) {
+    next(error);
+  }
 });
 
 router.post('/logout', requireAdmin, (request, response) => {
