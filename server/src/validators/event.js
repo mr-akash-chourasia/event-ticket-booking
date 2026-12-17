@@ -6,6 +6,7 @@ export function validateEventInput(body) {
     if (typeof body[field] !== 'string' || !body[field].trim() || body[field].length > max) return `Invalid ${field}`;
   }
   const dateFields = ['startsAt', 'endsAt', 'salesStartAt', 'salesEndAt'];
+  if (dateFields.some((field) => typeof body[field] !== 'string' || !body[field].trim())) return 'Invalid event or sales date';
   const dates = dateFields.map((field) => new Date(body[field]));
   if (dates.some((date) => Number.isNaN(date.getTime()))) return 'Invalid event or sales date';
   if (!(dates[2] < dates[3] && dates[3] <= dates[0] && dates[0] < dates[1])) return 'Sales and event dates are out of order';

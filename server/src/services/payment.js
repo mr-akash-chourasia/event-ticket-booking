@@ -119,7 +119,10 @@ export async function applyCapturedPayment(entity) {
       const currentPayment = await Payment.findById(payment.id).session(session);
       const booking = await Booking.findById(currentPayment.bookingId).session(session);
       if (!booking) throw new BookingError(404, 'BOOKING_NOT_FOUND', 'Booking not found');
-      if (['refunded', 'refund_required'].includes(currentPayment.status)) return;
+      if (['refunded', 'refund_required'].includes(currentPayment.status)) {
+        outcome = currentPayment.status;
+        return;
+      }
       if (booking.status === 'paid') {
         await issueTickets(booking, session);
         currentPayment.status = currentPayment.refundedPaise > 0 ? 'partially_refunded' : 'captured';
