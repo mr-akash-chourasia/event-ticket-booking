@@ -1,11 +1,35 @@
 import express from 'express';
+import cookieParser from 'cookie-parser';
+import cors from 'cors';
+import adminRoutes from './routes/admin.js';
+import { requireAdmin } from './middleware/requireAdmin.js';
 
 const app = express();
 
+app.set('trust proxy', 1);
+app.use(cors({ origin: process.env.CLIENT_ORIGIN, credentials: true }));
 app.use(express.json());
+app.use(cookieParser());
+
+app.use('/api/v1/admin', (request, response, next) => {
+  if (request.method !== 'GET' && request.headers.origin !== process.env.CLIENT_ORIGIN) {
+    return response.status(403).json({ error: { code: 'FORBIDDEN', message: 'Origin not allowed' } });
+  }
+  next();
+});
 
 app.get('/api/v1/health', (_request, response) => {
   response.json({ status: 'ok' });
+});
+
+app.use('/api/v1/admin', adminRoutes);
+app.use('/api/v1/admin', requireAdmin, (_request, response) => {
+  response.status(404).json({ error: { code: 'NOT_FOUND', message: 'Admin page not found' } });
+});
+
+app.use((error, _request, response, _next) => {
+  console.error(error);
+  response.status(500).json({ error: { code: 'SERVER_ERROR', message: 'Something went wrong' } });
 });
 
 export default app;
