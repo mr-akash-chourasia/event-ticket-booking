@@ -7,6 +7,9 @@ import { connectDb } from '../config/db.js';
 import { requireAdmin } from '../middleware/requireAdmin.js';
 import { getDashboard } from '../services/dashboard.js';
 import eventRoutes from './events.js';
+import mongoose from 'mongoose';
+import { checkInTicket } from '../services/checkIn.js';
+import adminRecordsRoutes from './adminRecords.js';
 
 const router = Router();
 const cookieName = 'holamigoss_admin';
@@ -14,6 +17,7 @@ const isProduction = process.env.NODE_ENV === 'production';
 const sameSite = process.env.COOKIE_SAME_SITE === 'none' ? 'none' : 'lax';
 const cookieOptions = { httpOnly: true, secure: isProduction || sameSite === 'none', sameSite, path: '/api/v1/admin' };
 const loginLimit = rateLimit({ windowMs: 15 * 60 * 1000, limit: 5, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: { code: 'RATE_LIMITED', message: 'Try again later' } } });
+const scanLimit = rateLimit({ windowMs: 60 * 1000, limit: 120, standardHeaders: 'draft-7', legacyHeaders: false });
 
 router.post('/login', loginLimit, async (request, response, next) => {
   const { email, password } = request.body || {};
@@ -55,6 +59,15 @@ router.get('/dashboard', requireAdmin, async (request, response, next) => {
 });
 
 router.use('/events', requireAdmin, eventRoutes);
+
+router.post('/check-ins', requireAdmin, scanLimit, async (request, response, next) => {
+  const { qrToken, eventId } = request.body || {};
+  if (!mongoose.isValidObjectId(eventId) || typeof qrToken !== 'string' || qrToken.length > 200) return response.status(400).json({ error: { code: 'INVALID_SCAN', message: 'Select an event and scan a ticket' } });
+  try { response.json({ data: await checkInTicket(qrToken.trim(), eventId) }); }
+  catch (error) { next(error); }
+});
+
+router.use('/', requireAdmin, adminRecordsRoutes);
 
 router.post('/logout', requireAdmin, (request, response) => {
   response.clearCookie(cookieName, cookieOptions);

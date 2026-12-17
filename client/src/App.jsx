@@ -14,6 +14,10 @@ import BookingStatus from './pages/public/BookingStatus.jsx';
 import Payment from './pages/public/Payment.jsx';
 import Tickets from './pages/public/Tickets.jsx';
 import TicketDetails from './pages/public/TicketDetails.jsx';
+import Scanner from './pages/admin/Scanner.jsx';
+import Bookings from './pages/admin/Bookings.jsx';
+import Attendees from './pages/admin/Attendees.jsx';
+import Reports from './pages/admin/Reports.jsx';
 
 function AdminArea() {
   const { admin, loading, logout } = useAdminAuth();
@@ -22,7 +26,7 @@ function AdminArea() {
 
   const path = window.location.pathname;
   const eventId = path.match(/^\/admin\/events\/([a-f0-9]{24})$/i)?.[1];
-  const page = path === '/admin' ? <Dashboard /> : path === '/admin/events' ? <ManageEvents /> : path === '/admin/events/new' ? <EventForm /> : eventId ? <EventForm eventId={eventId} /> : <h1 className="page-title">Admin</h1>;
+  const page = path === '/admin' ? <Dashboard /> : path === '/admin/events' ? <ManageEvents /> : path === '/admin/events/new' ? <EventForm /> : path === '/admin/scanner' ? <Scanner /> : path === '/admin/bookings' ? <Bookings /> : path === '/admin/attendees' ? <Attendees /> : path === '/admin/reports' ? <Reports /> : eventId ? <EventForm eventId={eventId} /> : <h1 className="page-title">Admin</h1>;
 
   return (
     <AdminLayout currentPage={window.location.pathname}>

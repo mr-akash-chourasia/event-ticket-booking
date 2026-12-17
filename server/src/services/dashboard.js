@@ -12,12 +12,13 @@ export async function getDashboard(days) {
     tickets.countDocuments({ status: { $in: ['valid', 'checked_in'] }, createdAt: { $gte: since } }),
     tickets.countDocuments({ status: 'checked_in', checkedInAt: { $gte: since } }),
     payments.aggregate([
-      { $match: { status: 'captured' } },
+      { $match: { status: { $in: ['captured', 'partially_refunded'] } } },
       { $addFields: { revenueDate: { $ifNull: ['$capturedAt', '$updatedAt'] } } },
       { $match: { revenueDate: { $gte: since } } },
+      { $addFields: { netAmountPaise: { $subtract: ['$amountPaise', { $ifNull: ['$refundedPaise', 0] }] } } },
       { $group: {
         _id: { $dateToString: { format: '%Y-%m-%d', date: '$revenueDate', timezone: 'Asia/Kolkata' } },
-        amountPaise: { $sum: '$amountPaise' },
+        amountPaise: { $sum: '$netAmountPaise' },
       } },
       { $sort: { _id: 1 } },
       { $project: { _id: 0, date: '$_id', amountPaise: 1 } },
