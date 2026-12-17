@@ -33,3 +33,17 @@ export async function getTicket(bookingId, ticketId, accessToken) {
   if (!response.ok) throw new Error(result.error?.message || 'Unable to load ticket');
   return result.data;
 }
+
+export async function downloadTicketPdf(bookingId, ticketId, accessToken, ticketCode) {
+  const response = await fetch(`${apiBase}/bookings/${encodeURIComponent(bookingId)}/tickets/${encodeURIComponent(ticketId)}/pdf`, { headers: { Authorization: `Bearer ${accessToken}` } });
+  if (!response.ok) {
+    const result = await response.json();
+    throw new Error(result.error?.message || 'Unable to download ticket');
+  }
+  const url = URL.createObjectURL(await response.blob());
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `holamigoss-${ticketCode}.pdf`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
-import { getTicket } from '../../api/bookings.js';
+import { downloadTicketPdf, getTicket } from '../../api/bookings.js';
+import Button from '../../components/Button.jsx';
 import Card from '../../components/Card.jsx';
 import ErrorState from '../../components/ErrorState.jsx';
 import LoadingState from '../../components/LoadingState.jsx';
@@ -10,6 +11,7 @@ export default function TicketDetails({ bookingId, ticketId }) {
   const [ticket, setTicket] = useState(null);
   const [qrImage, setQrImage] = useState('');
   const [error, setError] = useState('');
+  const [downloadError, setDownloadError] = useState('');
 
   useEffect(() => {
     if (!accessToken) { setError('This ticket link is missing its booking access token.'); return; }
@@ -34,5 +36,7 @@ export default function TicketDetails({ bookingId, ticketId }) {
     {qrImage ? <img className="ticket-qr" src={qrImage} alt="Unique ticket QR code" /> : <p className="ui-error-text">This ticket QR is no longer valid.</p>}
     <p className="ticket-code">Ticket ID: {ticket.ticketCode}</p>
     <p className="muted">Status: {ticket.status.replace('_', ' ')}</p>
+    {ticket.qrToken && <Button onClick={() => downloadTicketPdf(bookingId, ticketId, accessToken, ticket.ticketCode).catch((requestError) => setDownloadError(requestError.message))}>Download PDF</Button>}
+    {downloadError && <p className="ui-error-text">{downloadError}</p>}
   </Card></div>;
 }
