@@ -5,15 +5,21 @@ import Button from './components/Button.jsx';
 import { AdminAuthProvider, useAdminAuth } from './context/AdminAuth.jsx';
 import AdminLogin from './pages/admin/AdminLogin.jsx';
 import Dashboard from './pages/admin/Dashboard.jsx';
+import EventForm from './pages/admin/EventForm.jsx';
+import ManageEvents from './pages/admin/ManageEvents.jsx';
 
 function AdminArea() {
   const { admin, loading, logout } = useAdminAuth();
   if (loading) return <div className="app-shell"><LoadingState message="Checking admin session..." /></div>;
   if (!admin) return <AdminLogin />;
 
+  const path = window.location.pathname;
+  const eventId = path.match(/^\/admin\/events\/([a-f0-9]{24})$/i)?.[1];
+  const page = path === '/admin' ? <Dashboard /> : path === '/admin/events' ? <ManageEvents /> : path === '/admin/events/new' ? <EventForm /> : eventId ? <EventForm eventId={eventId} /> : <h1 className="page-title">Admin</h1>;
+
   return (
     <AdminLayout currentPage={window.location.pathname}>
-      {window.location.pathname === '/admin' ? <Dashboard /> : <h1 className="page-title">Admin</h1>}
+      {page}
       <Button variant="secondary" onClick={async () => { await logout(); window.location.assign('/admin/login'); }}>Logout</Button>
     </AdminLayout>
   );

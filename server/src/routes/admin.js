@@ -6,6 +6,7 @@ import Admin from '../models/Admin.js';
 import { connectDb } from '../config/db.js';
 import { requireAdmin } from '../middleware/requireAdmin.js';
 import { getDashboard } from '../services/dashboard.js';
+import eventRoutes from './events.js';
 
 const router = Router();
 const cookieName = 'holamigoss_admin';
@@ -52,6 +53,8 @@ router.get('/dashboard', requireAdmin, async (request, response, next) => {
     next(error);
   }
 });
+
+router.use('/events', requireAdmin, eventRoutes);
 
 router.post('/logout', requireAdmin, (request, response) => {
   response.clearCookie(cookieName, cookieOptions);
