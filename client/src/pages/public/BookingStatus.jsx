@@ -28,7 +28,10 @@ export default function BookingStatus({ id }) {
     <p>Customer: {booking.customerName}</p>
     <p>Tickets: {booking.items.reduce((total, item) => total + item.quantity, 0)}</p>
     <p>Total: {rupees.format(booking.amountPaise / 100)}</p>
-    {booking.status === 'reserved' && <p className="muted">Tickets are reserved until {new Date(booking.expiresAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' })} IST. Payment is not available yet.</p>}
+    {['reserved', 'payment_pending'].includes(booking.status) && <><p className="muted">Tickets are reserved until {new Date(booking.expiresAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' })} IST.</p><a className="ui-button ui-button--primary" href={`/bookings/${booking.id}/pay${window.location.hash}`}>Continue to Payment</a></>}
+    {booking.status === 'paid' && <><p className="event-notice">Payment confirmed. Your booking is complete.</p><a className="ui-button ui-button--primary" href={`/bookings/${booking.id}/tickets${window.location.hash}`}>View My Tickets</a></>}
     {booking.status === 'expired' && <p className="ui-error-text">This reservation has expired. Please select tickets again.</p>}
+    {booking.status === 'refund_required' && <p className="ui-error-text">Payment was captured after ticket availability changed. A refund is required; please contact the event owner.</p>}
+    {booking.status === 'refunded' && <><p className="muted">This payment has been refunded. Its tickets are no longer valid.</p><a className="ui-button ui-button--ghost" href={`/bookings/${booking.id}/tickets${window.location.hash}`}>View Tickets</a></>}
   </Card></div>;
 }

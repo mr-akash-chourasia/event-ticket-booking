@@ -11,6 +11,9 @@ import Events from './pages/public/Events.jsx';
 import EventDetails from './pages/public/EventDetails.jsx';
 import BookingForm from './pages/public/BookingForm.jsx';
 import BookingStatus from './pages/public/BookingStatus.jsx';
+import Payment from './pages/public/Payment.jsx';
+import Tickets from './pages/public/Tickets.jsx';
+import TicketDetails from './pages/public/TicketDetails.jsx';
 
 function AdminArea() {
   const { admin, loading, logout } = useAdminAuth();
@@ -37,10 +40,13 @@ export default function App() {
   const path = window.location.pathname;
   const bookingEventId = path.match(/^\/events\/([a-f0-9]{24})\/book$/i)?.[1];
   const bookingId = path.match(/^\/bookings\/([a-f0-9]{24})$/i)?.[1];
+  const paymentBookingId = path.match(/^\/bookings\/([a-f0-9]{24})\/pay$/i)?.[1];
+  const ticketListBookingId = path.match(/^\/bookings\/([a-f0-9]{24})\/tickets$/i)?.[1];
+  const ticketDetail = path.match(/^\/bookings\/([a-f0-9]{24})\/tickets\/([a-f0-9]{24})$/i);
   const eventId = path.match(/^\/events\/([a-f0-9]{24})$/i)?.[1];
   return (
     <PublicLayout currentPage="events">
-      {bookingId ? <BookingStatus id={bookingId} /> : bookingEventId ? <BookingForm id={bookingEventId} /> : eventId ? <EventDetails id={eventId} /> : <Events />}
+      {ticketDetail ? <TicketDetails bookingId={ticketDetail[1]} ticketId={ticketDetail[2]} /> : ticketListBookingId ? <Tickets bookingId={ticketListBookingId} /> : paymentBookingId ? <Payment id={paymentBookingId} /> : bookingId ? <BookingStatus id={bookingId} /> : bookingEventId ? <BookingForm id={bookingEventId} /> : eventId ? <EventDetails id={eventId} /> : <Events />}
     </PublicLayout>
   );
 }

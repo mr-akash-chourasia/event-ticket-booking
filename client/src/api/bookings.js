@@ -19,3 +19,17 @@ export async function getBooking(id, accessToken) {
   if (!response.ok) throw new Error(result.error?.message || 'Unable to load booking');
   return result.data;
 }
+
+export async function getTickets(bookingId, accessToken) {
+  const response = await fetch(`${apiBase}/bookings/${encodeURIComponent(bookingId)}/tickets`, { headers: { Authorization: `Bearer ${accessToken}` } });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error?.message || 'Unable to load tickets');
+  return result.data;
+}
+
+export async function getTicket(bookingId, ticketId, accessToken) {
+  const response = await fetch(`${apiBase}/bookings/${encodeURIComponent(bookingId)}/tickets/${encodeURIComponent(ticketId)}`, { headers: { Authorization: `Bearer ${accessToken}` } });
+  const result = await response.json();
+  if (!response.ok) throw new Error(result.error?.message || 'Unable to load ticket');
+  return result.data;
+}

@@ -37,14 +37,14 @@ function publicBooking(booking) {
 }
 
 export async function expireBooking(id) {
-  const due = await Booking.exists({ _id: id, status: 'reserved', expiresAt: { $lte: new Date() } });
+  const due = await Booking.exists({ _id: id, status: { $in: ['reserved', 'payment_pending'] }, expiresAt: { $lte: new Date() } });
   if (!due) return false;
   const session = await mongoose.startSession();
   let expired = false;
   try {
     await session.withTransaction(async () => {
       const booking = await Booking.findOneAndUpdate(
-        { _id: id, status: 'reserved', expiresAt: { $lte: new Date() } },
+        { _id: id, status: { $in: ['reserved', 'payment_pending'] }, expiresAt: { $lte: new Date() } },
         { $set: { status: 'expired' } },
         { new: true, session },
       );
@@ -62,7 +62,7 @@ export async function expireBooking(id) {
 
 export async function expireExpiredBookings(limit = 100, eventId) {
   await connectDb();
-  const expired = await Booking.find({ status: 'reserved', expiresAt: { $lte: new Date() }, ...(eventId ? { eventId } : {}) }).select('_id').limit(limit);
+  const expired = await Booking.find({ status: { $in: ['reserved', 'payment_pending'] }, expiresAt: { $lte: new Date() }, ...(eventId ? { eventId } : {}) }).select('_id').limit(limit);
   let count = 0;
   for (const booking of expired) if (await expireBooking(booking.id)) count += 1;
   return count;
