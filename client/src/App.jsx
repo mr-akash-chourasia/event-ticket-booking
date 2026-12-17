@@ -7,6 +7,8 @@ import AdminLogin from './pages/admin/AdminLogin.jsx';
 import Dashboard from './pages/admin/Dashboard.jsx';
 import EventForm from './pages/admin/EventForm.jsx';
 import ManageEvents from './pages/admin/ManageEvents.jsx';
+import Events from './pages/public/Events.jsx';
+import EventDetails from './pages/public/EventDetails.jsx';
 
 function AdminArea() {
   const { admin, loading, logout } = useAdminAuth();
@@ -30,10 +32,10 @@ export default function App() {
     return <AdminAuthProvider><AdminArea /></AdminAuthProvider>;
   }
 
+  const eventId = window.location.pathname.match(/^\/events\/([a-f0-9]{24})$/i)?.[1];
   return (
     <PublicLayout currentPage="events">
-      <h1 className="page-title">Holamigoss</h1>
-      <p className="muted">Discover events worth remembering.</p>
+      {eventId ? <EventDetails id={eventId} /> : <Events />}
     </PublicLayout>
   );
 }
