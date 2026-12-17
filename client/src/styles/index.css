@@ -129,8 +129,32 @@ a { color: inherit; text-decoration: none; }
 .public-ticket-row div { display: grid; gap: .25rem; }
 .public-ticket-row .muted { font-size: .8rem; }
 .public-ticket-row > strong { color: #f0c657; }
+.public-book-link { width: 100%; margin-top: 1.25rem; }
+.booking-page { display: grid; gap: 1.5rem; }
+.booking-heading .page-title { font-size: clamp(1.8rem, 4vw, 2.7rem); }
+.booking-heading .muted { margin: 0; }
+.booking-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 1.25rem; align-items: start; }
+.booking-main { display: grid; gap: 1.25rem; }
+.booking-fields { display: grid; gap: 1rem; }
+.booking-address { min-height: 95px; resize: vertical; }
+.booking-ticket-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid #3b3425; }
+.booking-ticket-row > div:first-child { display: grid; gap: .25rem; }
+.booking-ticket-row .muted { font-size: .85rem; }
+.booking-quantity { display: flex; align-items: center; gap: .6rem; }
+.booking-quantity button { width: 34px; height: 34px; color: #f7f3e9; background: #27272a; border: 1px solid #48443b; border-radius: 7px; font-size: 1.25rem; }
+.booking-quantity button:disabled { opacity: .4; cursor: not-allowed; }
+.booking-quantity output { min-width: 1.5rem; text-align: center; }
+.booking-summary { position: sticky; top: 1rem; }
+.booking-summary > strong { display: block; margin-bottom: 1rem; }
+.booking-summary-line, .booking-summary-total { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; }
+.booking-summary-line { color: #d4d0c7; font-size: .9rem; }
+.booking-summary-total { margin-top: .75rem; border-top: 1px solid #5d4c29; font-weight: 700; }
+.booking-summary-total strong { color: #f0c657; }
+.booking-summary .ui-button { margin-top: 1rem; }
 @media (max-width: 1000px) { .dashboard-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dashboard-panels { grid-template-columns: 1fr; } }
 @media (max-width: 720px) {
+  .booking-layout { grid-template-columns: 1fr; }
+  .booking-summary { position: static; }
   .public-filters { flex-wrap: wrap; }
   .public-filters input[type='search'] { flex-basis: 100%; }
   .public-detail-content { grid-template-columns: 1fr; }

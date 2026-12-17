@@ -9,6 +9,7 @@ import EventForm from './pages/admin/EventForm.jsx';
 import ManageEvents from './pages/admin/ManageEvents.jsx';
 import Events from './pages/public/Events.jsx';
 import EventDetails from './pages/public/EventDetails.jsx';
+import BookingForm from './pages/public/BookingForm.jsx';
 
 function AdminArea() {
   const { admin, loading, logout } = useAdminAuth();
@@ -32,10 +33,12 @@ export default function App() {
     return <AdminAuthProvider><AdminArea /></AdminAuthProvider>;
   }
 
-  const eventId = window.location.pathname.match(/^\/events\/([a-f0-9]{24})$/i)?.[1];
+  const path = window.location.pathname;
+  const bookingEventId = path.match(/^\/events\/([a-f0-9]{24})\/book$/i)?.[1];
+  const eventId = path.match(/^\/events\/([a-f0-9]{24})$/i)?.[1];
   return (
     <PublicLayout currentPage="events">
-      {eventId ? <EventDetails id={eventId} /> : <Events />}
+      {bookingEventId ? <BookingForm id={bookingEventId} /> : eventId ? <EventDetails id={eventId} /> : <Events />}
     </PublicLayout>
   );
 }
