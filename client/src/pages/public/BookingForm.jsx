@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { getEvent } from '../../api/events.js';
+import { reserveBooking } from '../../api/bookings.js';
 import Button from '../../components/Button.jsx';
 import Card from '../../components/Card.jsx';
 import ErrorState from '../../components/ErrorState.jsx';
@@ -16,7 +17,9 @@ export default function BookingForm({ id }) {
   const [details, setDetails] = useState({ fullName: '', mobile: '', address: '' });
   const [quantities, setQuantities] = useState({});
   const [errors, setErrors] = useState({});
-  const [reviewed, setReviewed] = useState(false);
+  const [requestError, setRequestError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const idempotencyKey = useRef(crypto.randomUUID());
 
   useEffect(() => {
     let active = true;
@@ -36,20 +39,38 @@ export default function BookingForm({ id }) {
   function updateQuantity(type, change) {
     setQuantities((current) => ({ ...current, [type.id]: Math.max(0, Math.min(type.available, (current[type.id] || 0) + change)) }));
     setErrors((current) => ({ ...current, tickets: undefined }));
-    setReviewed(false);
+    setRequestError('');
+    idempotencyKey.current = crypto.randomUUID();
   }
 
   function updateDetail(key, value) {
     setDetails((current) => ({ ...current, [key]: value }));
     setErrors((current) => ({ ...current, [key]: undefined }));
-    setReviewed(false);
+    setRequestError('');
+    idempotencyKey.current = crypto.randomUUID();
   }
 
-  function handleSubmit(submitEvent) {
+  async function handleSubmit(submitEvent) {
     submitEvent.preventDefault();
     const nextErrors = validateBookingDetails(details, quantities, event.ticketTypes);
     setErrors(nextErrors);
-    setReviewed(Object.keys(nextErrors).length === 0);
+    if (Object.keys(nextErrors).length) return;
+    setSubmitting(true);
+    setRequestError('');
+    try {
+      const booking = await reserveBooking({
+        eventId: event.id,
+        customerName: details.fullName.trim(),
+        mobile: details.mobile.trim(),
+        address: details.address.trim(),
+        items: selected.map((type) => ({ ticketTypeId: type.id, quantity: quantities[type.id] })),
+      }, idempotencyKey.current);
+      window.location.assign(`/bookings/${booking.id}#access=${encodeURIComponent(booking.accessToken)}`);
+    } catch (error) {
+      setRequestError(error.message);
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -73,8 +94,8 @@ export default function BookingForm({ id }) {
           <strong>{event.title}</strong>
           {selected.length ? selected.map((type) => <div className="booking-summary-line" key={type.id}><span>{type.name} × {quantities[type.id]}</span><span>{rupees.format(type.pricePaise * quantities[type.id] / 100)}</span></div>) : <p className="muted">Select tickets to see your total.</p>}
           <div className="booking-summary-total"><span>Total · {ticketCount} ticket{ticketCount === 1 ? '' : 's'}</span><strong>{rupees.format(totalPaise / 100)}</strong></div>
-          <Button type="submit" fullWidth disabled={!salesOpen || ticketCount === 0}>Review Details</Button>
-          {reviewed && <p className="event-notice" role="status">Your details are ready. No booking has been placed yet.</p>}
+          <Button type="submit" fullWidth disabled={!salesOpen || ticketCount === 0 || submitting}>{submitting ? 'Reserving...' : 'Reserve Tickets'}</Button>
+          {requestError && <p className="ui-error-text" role="alert">{requestError}</p>}
         </Card>
       </form>
     </div>

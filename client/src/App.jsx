@@ -10,6 +10,7 @@ import ManageEvents from './pages/admin/ManageEvents.jsx';
 import Events from './pages/public/Events.jsx';
 import EventDetails from './pages/public/EventDetails.jsx';
 import BookingForm from './pages/public/BookingForm.jsx';
+import BookingStatus from './pages/public/BookingStatus.jsx';
 
 function AdminArea() {
   const { admin, loading, logout } = useAdminAuth();
@@ -35,10 +36,11 @@ export default function App() {
 
   const path = window.location.pathname;
   const bookingEventId = path.match(/^\/events\/([a-f0-9]{24})\/book$/i)?.[1];
+  const bookingId = path.match(/^\/bookings\/([a-f0-9]{24})$/i)?.[1];
   const eventId = path.match(/^\/events\/([a-f0-9]{24})$/i)?.[1];
   return (
     <PublicLayout currentPage="events">
-      {bookingEventId ? <BookingForm id={bookingEventId} /> : eventId ? <EventDetails id={eventId} /> : <Events />}
+      {bookingId ? <BookingStatus id={bookingId} /> : bookingEventId ? <BookingForm id={bookingEventId} /> : eventId ? <EventDetails id={eventId} /> : <Events />}
     </PublicLayout>
   );
 }

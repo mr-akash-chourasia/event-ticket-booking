@@ -151,6 +151,7 @@ a { color: inherit; text-decoration: none; }
 .booking-summary-total { margin-top: .75rem; border-top: 1px solid #5d4c29; font-weight: 700; }
 .booking-summary-total strong { color: #f0c657; }
 .booking-summary .ui-button { margin-top: 1rem; }
+.booking-status-page { display: grid; gap: 1.25rem; max-width: 650px; }
 @media (max-width: 1000px) { .dashboard-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dashboard-panels { grid-template-columns: 1fr; } }
 @media (max-width: 720px) {
   .booking-layout { grid-template-columns: 1fr; }

@@ -3,6 +3,8 @@ import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import adminRoutes from './routes/admin.js';
 import publicEventRoutes from './routes/publicEvents.js';
+import bookingRoutes from './routes/bookings.js';
+import expiryRoutes from './routes/expiry.js';
 import { requireAdmin } from './middleware/requireAdmin.js';
 
 const app = express();
@@ -24,6 +26,8 @@ app.get('/api/v1/health', (_request, response) => {
 });
 
 app.use('/api/v1/events', publicEventRoutes);
+app.use('/api/v1/bookings', bookingRoutes);
+app.use('/api/v1/internal', expiryRoutes);
 app.use('/api/v1/admin', adminRoutes);
 app.use('/api/v1/admin', requireAdmin, (_request, response) => {
   response.status(404).json({ error: { code: 'NOT_FOUND', message: 'Admin page not found' } });
