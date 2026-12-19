@@ -10,8 +10,13 @@ const paymentLimit = rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, standardHe
 async function authorizedBooking(request) {
   const id = request.body?.bookingId;
   const token = request.get('Authorization')?.match(/^Bearer ([A-Za-z0-9_-]+)$/)?.[1];
+<<<<<<< Updated upstream
   if (!mongoose.isValidObjectId(id) || !token) throw new BookingError(401, 'UNAUTHORIZED', 'Booking access token required');
   return getBooking(id, token);
+=======
+  if (!mongoose.isValidObjectId(id) || (!token && !request.customer)) throw new BookingError(401, 'UNAUTHORIZED', 'Booking access required');
+  return getBooking(id, token, request.customer?.id);
+>>>>>>> Stashed changes
 }
 
 function handleError(error, response, next) {

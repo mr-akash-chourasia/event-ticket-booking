@@ -10,7 +10,10 @@ export default function Tickets({ bookingId }) {
   const [error, setError] = useState('');
 
   useEffect(() => {
+<<<<<<< Updated upstream
     if (!accessToken) { setError('This ticket link is missing its booking access token.'); return; }
+=======
+>>>>>>> Stashed changes
     let active = true;
     getTickets(bookingId, accessToken).then((data) => { if (active) setTickets(data); }).catch((requestError) => { if (active) setError(requestError.message); });
     return () => { active = false; };

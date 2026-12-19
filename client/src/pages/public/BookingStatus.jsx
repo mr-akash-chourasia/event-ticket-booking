@@ -13,7 +13,10 @@ export default function BookingStatus({ id }) {
 
   useEffect(() => {
     const accessToken = new URLSearchParams(window.location.hash.slice(1)).get('access');
+<<<<<<< Updated upstream
     if (!accessToken) { setError('This booking link is missing its access token.'); setLoading(false); return; }
+=======
+>>>>>>> Stashed changes
     let active = true;
     getBooking(id, accessToken).then((data) => { if (active) setBooking(data); }).catch((requestError) => { if (active) setError(requestError.message); }).finally(() => { if (active) setLoading(false); });
     return () => { active = false; };

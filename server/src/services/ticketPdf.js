@@ -31,6 +31,10 @@ export function createTicketPdf(ticket) {
       if (qr.get(row, col)) rect(offset + col * cell, 439 + row * cell, cell, cell, '0 0 0');
     }
   }
+<<<<<<< Updated upstream
+=======
+  text(`Entry token: ${ticket.qrToken}`, 80, 705, 9);
+>>>>>>> Stashed changes
   text('Show this QR code at the venue for entry.', 155, 730, 11);
   rect(0, 802, 595, 40, '0.07 0.07 0.07');
   text('Holamigoss', 42, 812, 12, '0.94 0.75 0.34');

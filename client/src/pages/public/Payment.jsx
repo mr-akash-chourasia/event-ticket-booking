@@ -23,14 +23,21 @@ function loadCheckout() {
 
 export default function Payment({ id }) {
   const accessToken = new URLSearchParams(window.location.hash.slice(1)).get('access');
+<<<<<<< Updated upstream
   const bookingUrl = `/bookings/${id}#access=${encodeURIComponent(accessToken || '')}`;
+=======
+  const bookingUrl = `/bookings/${id}${accessToken ? `#access=${encodeURIComponent(accessToken)}` : ''}`;
+>>>>>>> Stashed changes
   const [booking, setBooking] = useState(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {
+<<<<<<< Updated upstream
     if (!accessToken) { setError('This payment link is missing its booking access token.'); setLoading(false); return; }
+=======
+>>>>>>> Stashed changes
     let active = true;
     getBooking(id, accessToken).then((data) => { if (active) setBooking(data); }).catch((requestError) => { if (active) setError(requestError.message); }).finally(() => { if (active) setLoading(false); });
     return () => { active = false; };

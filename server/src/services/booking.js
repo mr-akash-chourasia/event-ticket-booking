@@ -68,7 +68,11 @@ export async function expireExpiredBookings(limit = 100, eventId) {
   return count;
 }
 
+<<<<<<< Updated upstream
 export async function createBooking(body, idempotencyKey) {
+=======
+export async function createBooking(body, idempotencyKey, customerId = null) {
+>>>>>>> Stashed changes
   await connectDb();
   const normalized = {
     eventId: body.eventId,
@@ -78,7 +82,11 @@ export async function createBooking(body, idempotencyKey) {
     items: body.items.map(({ ticketTypeId, quantity }) => ({ ticketTypeId, quantity })).sort((a, b) => a.ticketTypeId.localeCompare(b.ticketTypeId)),
   };
   const requestKeyHash = hash(idempotencyKey);
+<<<<<<< Updated upstream
   const requestHash = hash(JSON.stringify(normalized));
+=======
+  const requestHash = hash(JSON.stringify({ ...normalized, customerId }));
+>>>>>>> Stashed changes
   const accessToken = accessTokenFor(idempotencyKey);
   const existing = await Booking.findOne({ requestKeyHash });
   if (existing) {
@@ -111,7 +119,11 @@ export async function createBooking(body, idempotencyKey) {
       }
       const amountPaise = items.reduce((total, item) => total + item.quantity * item.unitPricePaise, 0);
       if (!Number.isSafeInteger(amountPaise)) throw new BookingError(400, 'INVALID_AMOUNT', 'Booking amount is too large');
+<<<<<<< Updated upstream
       [booking] = await Booking.create([{ ...normalized, items, amountPaise, status: 'reserved', expiresAt: new Date(now.getTime() + holdMinutes * 60000), accessTokenHash: hash(accessToken), requestKeyHash, requestHash }], { session });
+=======
+      [booking] = await Booking.create([{ ...normalized, customerId, items, amountPaise, status: 'reserved', expiresAt: new Date(now.getTime() + holdMinutes * 60000), accessTokenHash: hash(accessToken), requestKeyHash, requestHash }], { session });
+>>>>>>> Stashed changes
     });
   } catch (error) {
     if (error.code === 11000) {
@@ -125,10 +137,20 @@ export async function createBooking(body, idempotencyKey) {
   return { ...publicBooking(booking), accessToken };
 }
 
+<<<<<<< Updated upstream
 export async function getBooking(id, accessToken) {
   await connectDb();
   await expireBooking(id);
   const booking = await Booking.findOne({ _id: id, accessTokenHash: hash(accessToken) });
+=======
+export async function getBooking(id, accessToken, customerId = null) {
+  await connectDb();
+  await expireBooking(id);
+  const access = accessToken ? [{ accessTokenHash: hash(accessToken) }] : [];
+  if (customerId) access.push({ customerId });
+  if (!access.length) throw new BookingError(401, 'UNAUTHORIZED', 'Booking access required');
+  const booking = await Booking.findOne({ _id: id, $or: access });
+>>>>>>> Stashed changes
   if (!booking) throw new BookingError(404, 'NOT_FOUND', 'Booking not found');
   return publicBooking(booking);
 }

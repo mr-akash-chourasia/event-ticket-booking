@@ -7,10 +7,19 @@ import ErrorState from '../../components/ErrorState.jsx';
 import Input from '../../components/Input.jsx';
 import LoadingState from '../../components/LoadingState.jsx';
 import { validateBookingDetails } from '../../utils/bookingValidation.js';
+<<<<<<< Updated upstream
+=======
+import { useCustomerAuth } from '../../context/CustomerAuth.jsx';
+import CheckoutChoice from './CheckoutChoice.jsx';
+>>>>>>> Stashed changes
 
 const rupees = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' });
 
 export default function BookingForm({ id }) {
+<<<<<<< Updated upstream
+=======
+  const { customer, loading: authLoading } = useCustomerAuth();
+>>>>>>> Stashed changes
   const [event, setEvent] = useState(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
@@ -27,6 +36,11 @@ export default function BookingForm({ id }) {
     return () => { active = false; };
   }, [id]);
 
+<<<<<<< Updated upstream
+=======
+  if (authLoading) return <LoadingState message="Checking your account..." />;
+  if (!customer && new URLSearchParams(window.location.search).get('guest') !== '1') return <CheckoutChoice id={id} />;
+>>>>>>> Stashed changes
   if (loading) return <LoadingState message="Loading booking details..." />;
   if (loadError) return <ErrorState title="Event unavailable" message={loadError} action={<a className="ui-button ui-button--secondary" href="/">Browse Events</a>} />;
 

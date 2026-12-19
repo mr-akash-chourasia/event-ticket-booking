@@ -8,6 +8,10 @@ const bookingItemSchema = new mongoose.Schema({
 
 const bookingSchema = new mongoose.Schema({
   eventId: { type: mongoose.Schema.Types.ObjectId, ref: 'Event', required: true },
+<<<<<<< Updated upstream
+=======
+  customerId: { type: mongoose.Schema.Types.ObjectId, ref: 'Customer', default: null },
+>>>>>>> Stashed changes
   customerName: { type: String, required: true, trim: true },
   mobile: { type: String, required: true },
   address: { type: String, required: true, trim: true },
@@ -23,6 +27,10 @@ const bookingSchema = new mongoose.Schema({
 }, { timestamps: true });
 
 bookingSchema.index({ eventId: 1, createdAt: -1 });
+<<<<<<< Updated upstream
+=======
+bookingSchema.index({ customerId: 1, createdAt: -1 });
+>>>>>>> Stashed changes
 bookingSchema.index({ status: 1, expiresAt: 1 });
 
 export default mongoose.models.Booking || mongoose.model('Booking', bookingSchema);

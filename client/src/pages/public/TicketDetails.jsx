@@ -14,7 +14,10 @@ export default function TicketDetails({ bookingId, ticketId }) {
   const [downloadError, setDownloadError] = useState('');
 
   useEffect(() => {
+<<<<<<< Updated upstream
     if (!accessToken) { setError('This ticket link is missing its booking access token.'); return; }
+=======
+>>>>>>> Stashed changes
     let active = true;
     getTicket(bookingId, ticketId, accessToken).then(async (data) => {
       const image = data.qrToken ? await QRCode.toDataURL(data.qrToken, { errorCorrectionLevel: 'M', margin: 2, width: 280 }) : '';

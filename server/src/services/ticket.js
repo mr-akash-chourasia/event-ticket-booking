@@ -25,15 +25,25 @@ export async function issueTickets(booking, session) {
   if (operations.length) await Ticket.bulkWrite(operations, { session });
 }
 
+<<<<<<< Updated upstream
 export async function listBookingTickets(bookingId, accessToken) {
   const booking = await getBooking(bookingId, accessToken);
+=======
+export async function listBookingTickets(bookingId, accessToken, customerId = null) {
+  const booking = await getBooking(bookingId, accessToken, customerId);
+>>>>>>> Stashed changes
   if (!['paid', 'refunded'].includes(booking.status)) throw new BookingError(409, 'TICKETS_UNAVAILABLE', 'Tickets are available after payment confirmation');
   const tickets = await Ticket.find({ bookingId }).sort({ createdAt: 1 }).lean();
   return tickets.map((ticket) => ({ id: String(ticket._id), ticketCode: ticket.ticketCode, ticketTypeId: String(ticket.ticketTypeId), status: ticket.status }));
 }
 
+<<<<<<< Updated upstream
 export async function getBookingTicket(bookingId, ticketId, accessToken) {
   const booking = await getBooking(bookingId, accessToken);
+=======
+export async function getBookingTicket(bookingId, ticketId, accessToken, customerId = null) {
+  const booking = await getBooking(bookingId, accessToken, customerId);
+>>>>>>> Stashed changes
   if (!['paid', 'refunded'].includes(booking.status)) throw new BookingError(409, 'TICKETS_UNAVAILABLE', 'Tickets are available after payment confirmation');
   const ticket = await Ticket.findOne({ _id: ticketId, bookingId });
   if (!ticket) throw new BookingError(404, 'TICKET_NOT_FOUND', 'Ticket not found');
